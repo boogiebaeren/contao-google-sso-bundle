@@ -166,11 +166,13 @@ class LoginController extends AbstractController
             $claims = $this->verifyIdToken($client, $idToken, null);
         } else {
             $state = $request->query->get('state');
+
             if (!\is_string($state) || '' === $state) {
                 throw new BadRequestHttpException('CSRF token mismatch');
             }
 
             $expectedState = $session->get(self::SESSION_STATE);
+
             if (!\is_string($expectedState) || '' === $expectedState) {
                 // A restored tab can replay a callback after its state has been consumed or expired.
                 return $this->redirectToRoute('contao_backend');
